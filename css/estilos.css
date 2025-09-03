@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css?family=Nobile:400,500,500i,700');
+@import url('https://fonts.googleapis.com/css?family=Roboto:400,500,700');
+
+*, *:before,
+*:after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    outline: none;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #e3edfc;
+	font-family: 'Roboto',Verdana,Helvetica;
+	font-size: 16px;
+}
+
+.container {
+	display: grid;
+	grid-template-areas: 
+	    "header header"
+	    "main main"
+	    ;
+	grid-template-columns: 100%;
+	grid-template-rows: 280px 1fr;
+	margin: 0 auto;
+	max-width: 1200px;
+    min-height: 100vh;
+}
+
+.container header {
+    align-items: center;
+    background-image: url(../img/code-php-topbanner.jpg);
+    color: #ffe9df;
+    display: flex;
+    grid-area: header;
+    justify-content: flex-end;
+    padding-right: 32px;
+}
+
+.container main {
+    display: flex;
+    grid-area: main;
+    min-height: 300px;
+}
+
+.container main #html {
+    background-color: #e9facd;
+    display: flex;
+    flex-grow: 1;
+    padding: 24px 36px;
+	width: 50%;
+}
+
+.container main #php {
+	background-color: #f7f4e3;
+	display: flex;
+	flex-grow: 1;
+	padding: 24px 36px;
+	width: 50%;
+}
+
+.container main #html .text {
+	flex-grow: 1;
+}
+
+.container main #html .img {
+	flex-grow: 1;
+}
+
+.text {
+	font: Normal 300 1em 'Nobile',Tahoma,sans-serif;
+	width: 75%;
+}
+
+.img {
+    justify-content: flex-end;
+	width: 25%;
+}
+
+/* Reordenar para pantallas cuyo ancho sea menor a 768px */
+@media (max-width: 768px) {
+    .container {
+    	max-width: 100%;
+    }
+
+    .container main {
+        flex-wrap: wrap;
+    }
+
+    .container main #html {
+        min-height: 160px;
+        width: 100%;
+    }
+
+    .container main #php {
+    	min-height: 160px;
+    	width: 100%;
+    }
+
+    .container main #html .text {
+	    flex-grow: 2;
+    }
+
+    .container main #html .img {
+	    flex-grow: 1;
+    }
+
+    .container main #html .img img {
+        height: auto;
+    	width: 100%;
+    }
+
+    .container main #php .text {
+	    flex-grow: 2;
+    }
+
+    .container main #php .img {
+	    flex-grow: 1;
+    }
+
+    .container main #php .img img {
+        height: auto;
+    	width: 100%;
+    }
+}
